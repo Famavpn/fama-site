@@ -180,6 +180,30 @@
   .fab:hover{transform:translateY(-3px) scale(1.02)}
   @media(max-width:600px){.fab{right:14px;bottom:14px;padding:11px 15px;font-size:13px}}
 
+  /* ── промокод ───────────────────────────── */
+  .promo{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:center;
+    border:1px solid rgba(62,227,155,.25);border-radius:24px;padding:38px;
+    background:radial-gradient(600px 300px at 12% 0%,rgba(62,227,155,.16),transparent 65%),
+               linear-gradient(160deg,rgba(18,185,129,.1),rgba(11,17,24,.85))}
+  @media(max-width:840px){.promo{grid-template-columns:1fr;padding:26px}}
+  .promo h2{margin-top:10px}
+  .promo p{color:var(--muted);margin-top:10px;font-size:15px;max-width:460px}
+  .promo-steps{display:flex;flex-direction:column;gap:12px;margin-top:22px}
+  .pstep{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:var(--muted)}
+  .pstep b{color:var(--text)}
+  .pstep .n{flex:0 0 auto;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;
+    font-size:11px;font-weight:850;color:var(--accent);border:1px solid rgba(62,227,155,.32);background:rgba(62,227,155,.1)}
+  .promo-box{background:rgba(7,10,15,.6);border:1px solid var(--line);border-radius:18px;padding:22px;text-align:center}
+  .promo-box .cap{font-size:10px;font-weight:850;letter-spacing:1px;color:var(--muted)}
+  .code{font-family:ui-monospace,Consolas,monospace;font-size:clamp(20px,3vw,28px);font-weight:800;
+    letter-spacing:2px;color:var(--accent);margin:14px 0 6px;word-break:break-all}
+  .code.locked{color:#3B4A5C;letter-spacing:0;font-size:15px;font-weight:600;font-family:inherit}
+  .promo-box .hint{font-size:11.5px;color:var(--dim);margin-top:6px}
+  .promo-actions{display:flex;flex-direction:column;gap:9px;margin-top:16px}
+  .promo-actions .btn{width:100%}
+  .promo-actions .btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+  .copied{color:var(--accent);font-size:12px;margin-top:8px;min-height:16px}
+
   .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
   .reveal.in{opacity:1;transform:none}
   @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
@@ -388,6 +412,40 @@
     </div>
   </section>
 
+  <!-- PROMO CODE -->
+  <section id="promo">
+    <div class="wrap">
+      <div class="promo">
+        <div>
+          <div class="eyebrow">Бонус</div>
+          <h2>Промокод за подписку</h2>
+          <p>Подпишись на наш Telegram-канал — и получи промокод на скидку. Он активируется в боте при покупке.</p>
+          <div class="promo-steps">
+            <div class="pstep"><span class="n">1</span><div><b>Подпишись на канал</b> — кнопка справа откроет Telegram.</div></div>
+            <div class="pstep"><span class="n">2</span><div><b>Вернись на сайт</b> — кнопка «Получить промокод» станет активной.</div></div>
+            <div class="pstep"><span class="n">3</span><div><b>Отправь код боту</b> при оформлении — скидка применится.</div></div>
+          </div>
+        </div>
+
+        <div class="promo-box">
+          <div class="cap">ТВОЙ ПРОМОКОД</div>
+          <div class="code locked" id="promoCode">•••• — ••••</div>
+          <div class="hint" id="promoHint">Откроется после подписки на канал</div>
+
+          <div class="promo-actions">
+            <a class="btn btn-tg" id="promoSub" href="https://t.me/famavpn_help_bot?start=site"
+               target="_blank" rel="noopener">Подписаться на канал</a>
+            <button class="btn btn-primary" id="promoGet" disabled>Получить промокод</button>
+            <a class="btn btn-ghost" id="promoUse" href="https://t.me/famavpn_help_bot?start=site"
+               target="_blank" rel="noopener" style="display:none">Активировать в боте</a>
+          </div>
+
+          <div class="copied" id="promoCopied"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- FAQ -->
   <section id="faq">
     <div class="wrap">
@@ -453,6 +511,78 @@
     el.style.opacity=0; el.style.transform='translateY(10px)';
     setTimeout(()=>{ el.style.opacity=1; el.style.transform='none'; }, 60*i%400);
   });
+</script>
+<script>
+  /* ── промокод за подписку ───────────────────────────────
+     ВАЖНО: замените CHANNEL_URL на ссылку вашего Telegram-канала
+     (например https://t.me/famavpn или https://t.me/+AbCdEfGh)     */
+  const CHANNEL_URL = "https://t.me/famavpn_help_bot?start=channel";
+  const BOT_URL = "https://t.me/famavpn_help_bot";
+
+  const subLink = document.getElementById('promoSub');
+  const getBtn  = document.getElementById('promoGet');
+  const codeEl  = document.getElementById('promoCode');
+  const hintEl  = document.getElementById('promoHint');
+  const useEl   = document.getElementById('promoUse');
+  const copied  = document.getElementById('promoCopied');
+
+  if (subLink) subLink.href = CHANNEL_URL;
+
+  let subscribed = false;
+  let current = null;
+
+  function makeCode() {
+    const a = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    let s = '';
+    for (let i = 0; i < 8; i++) s += a[Math.floor(Math.random() * a.length)];
+    return 'FAMA-' + s.slice(0, 4) + '-' + s.slice(4);
+  }
+
+  function render(code) {
+    current = code;
+    codeEl.textContent = code;
+    codeEl.classList.remove('locked');
+    hintEl.textContent = 'Нажми на код, чтобы скопировать';
+    useEl.style.display = 'flex';
+    useEl.href = BOT_URL + '?start=promo_' + encodeURIComponent(code);
+    getBtn.textContent = 'Получить новый код';
+  }
+
+  if (subLink) {
+    subLink.addEventListener('click', () => {
+      subscribed = true;
+      getBtn.disabled = false;
+      hintEl.textContent = 'Спасибо! Теперь получи промокод →';
+    });
+  }
+
+  if (getBtn) {
+    getBtn.addEventListener('click', () => {
+      if (!subscribed && !current) return;
+      const code = makeCode();
+      try { localStorage.setItem('fama_promo', code); } catch (e) {}
+      render(code);
+      copied.textContent = '';
+    });
+  }
+
+  if (codeEl) {
+    codeEl.style.cursor = 'pointer';
+    codeEl.addEventListener('click', async () => {
+      if (!current) return;
+      try {
+        await navigator.clipboard.writeText(current);
+        copied.textContent = 'Скопировано: ' + current;
+      } catch (e) {
+        copied.textContent = 'Выдели и скопируй код вручную';
+      }
+    });
+  }
+
+  try {
+    const saved = localStorage.getItem('fama_promo');
+    if (saved && codeEl) render(saved);
+  } catch (e) {}
 </script>
 </body>
 </html>
