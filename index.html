@@ -2,587 +2,215 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>fama vpn — VPN на VLESS + Reality. Быстро, стабильно, без лишнего</title>
-<meta name="description" content="fama vpn — клиенты для Windows, Android и iOS. Протокол VLESS + Reality на ядре Xray: импорт подписки по ссылке, несколько серверов, тест пинга. Подключение и покупка через Telegram-бота.">
-<meta name="theme-color" content="#070A0F">
-<meta property="og:type" content="website">
-<meta property="og:title" content="fama vpn — VPN на VLESS + Reality">
-<meta property="og:description" content="Клиенты для Windows, Android и iOS. Подписка одной ссылкой, тест пинга, несколько серверов.">
-<meta property="og:url" content="https://famavpn.github.io/fama-site/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23070A0F'/%3E%3Ccircle cx='32' cy='33' r='16' fill='none' stroke='%233EE39B' stroke-width='4'/%3E%3Cpath d='M32 12v13' stroke='%233EE39B' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FAMA VPN / TERMINAL</title>
+<meta name="description" content="fama vpn — VLESS+Reality, VMess, Trojan, Shadowsocks. Windows, Android, iOS. Покупка: @openfama_bot">
+<meta name="theme-color" content="#000000">
 <style>
-  :root{
-    --bg:#070A0F; --bg-2:#0B1118; --card:#111823; --card-2:#151E2A;
-    --line:#22303F; --line-2:#2C3D4F;
-    --text:#F2F6FB; --muted:#8A99AC; --dim:#68788C;
-    --accent:#3EE39B; --accent-2:#12B981; --accent-deep:#0C6B4C;
-    --warn:#F5B74E; --danger:#F2685C;
-    --radius:18px; --shadow:0 24px 60px rgba(0,0,0,.55);
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{
-    background:var(--bg); color:var(--text);
-    font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;
-    -webkit-font-smoothing:antialiased; overflow-x:hidden;
-  }
-  a{color:inherit;text-decoration:none}
-  img,svg{display:block;max-width:100%}
-  .wrap{max-width:1180px;margin:0 auto;padding:0 22px}
-  .grad-text{background:linear-gradient(100deg,#3EE39B,#7BE7C0 40%,#3EA8E3);-webkit-background-clip:text;background-clip:text;color:transparent}
+  :root{--bg:#000;--fg:#fff;--dim:#8A8A8A;--line:#2A2A2A;--acid:#C6FF00}
+  *{margin:0;padding:0;box-sizing:border-box;border-radius:0!important}
+  body{background:var(--bg);color:var(--fg);
+    font:14px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    -webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:var(--acid);text-decoration:none}
+  a:hover{background:var(--acid);color:#000}
+  .w{max-width:1080px;margin:0 auto;padding:0 20px}
+  .r{border-bottom:1px solid var(--line);padding:14px 0}
+  .top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+  .logo{font-size:15px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+  .logo b{color:var(--acid)}
+  .nav{display:flex;gap:18px;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--dim)}
+  .nav a{color:var(--dim)}
+  .nav a:hover{background:none;color:var(--acid)}
 
-  /* ── header ─────────────────────────────── */
-  header{position:sticky;top:0;z-index:60;backdrop-filter:blur(16px) saturate(140%);background:rgba(7,10,15,.78);border-bottom:1px solid rgba(34,48,63,.7)}
-  .nav{display:flex;align-items:center;gap:30px;height:70px}
-  .logo{display:flex;align-items:center;gap:9px;font-size:21px;font-weight:800;letter-spacing:-.6px}
-  .logo i{width:26px;height:26px;border-radius:9px;background:linear-gradient(150deg,#3EE39B,#12B981);display:grid;place-items:center;box-shadow:0 0 18px rgba(62,227,155,.45)}
-  .logo i::after{content:"";width:11px;height:11px;border:2px solid #04150F;border-radius:50%}
-  .logo b{color:var(--accent)}
-  .beta{font-size:9px;font-weight:800;letter-spacing:.8px;color:var(--accent);border:1px solid rgba(62,227,155,.35);background:rgba(62,227,155,.1);padding:3px 8px;border-radius:20px}
-  .nav-links{display:flex;gap:26px;margin-left:auto;font-size:14px;color:var(--muted)}
-  .nav-links a{position:relative;padding:4px 0}
-  .nav-links a:hover{color:var(--text)}
-  .nav-links a:hover::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;border-radius:2px;background:var(--accent)}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:14px 24px;border-radius:14px;font-weight:650;font-size:15px;border:1px solid transparent;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,background .18s ease;white-space:nowrap}
-  .btn-primary{background:linear-gradient(150deg,#3EE39B,#12B981);color:#04140E;box-shadow:0 10px 30px rgba(18,185,129,.28)}
-  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 40px rgba(18,185,129,.38)}
-  .btn-tg{background:#229ED9;color:#fff;box-shadow:0 10px 26px rgba(34,158,217,.28)}
-  .btn-tg:hover{transform:translateY(-2px);background:#2AAEEA}
-  .btn-ghost{background:rgba(255,255,255,.04);border-color:var(--line-2);color:var(--text)}
-  .btn-ghost:hover{background:rgba(255,255,255,.08);transform:translateY(-2px)}
-  .btn-sm{padding:10px 18px;font-size:14px;border-radius:11px}
-  @media(max-width:900px){.nav-links{display:none}.nav .btn-tg{padding:10px 16px;font-size:13px}}
+  h1{font-size:clamp(40px,10vw,120px);line-height:.86;letter-spacing:-.05em;font-weight:800;
+     text-transform:uppercase;padding:34px 0 10px;word-break:break-word}
+  h1 em{font-style:normal;-webkit-text-stroke:2px var(--acid);color:transparent}
+  .sub{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 0;
+    display:flex;gap:26px;flex-wrap:wrap;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--dim)}
+  .sub b{color:var(--fg)}
 
-  /* ── hero ───────────────────────────────── */
-  .hero{position:relative;padding:88px 0 60px;overflow:hidden}
-  .hero::before{content:"";position:absolute;inset:-200px 0 auto 0;height:820px;background:
-    radial-gradient(560px 420px at 22% 12%,rgba(62,227,155,.16),transparent 70%),
-    radial-gradient(520px 420px at 82% 22%,rgba(62,168,227,.12),transparent 70%);
-    pointer-events:none}
-  .hero-grid{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:54px;align-items:center}
-  @media(max-width:940px){.hero-grid{grid-template-columns:1fr;gap:44px}}
-  .pill-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
-  .pill{font-size:12px;font-weight:650;color:var(--muted);border:1px solid var(--line);background:rgba(255,255,255,.03);padding:6px 12px;border-radius:20px}
-  .pill.hot{color:var(--accent);border-color:rgba(62,227,155,.35);background:rgba(62,227,155,.08)}
-  h1{font-size:clamp(36px,5.4vw,64px);line-height:1.03;letter-spacing:-2.4px;font-weight:850}
-  .lead{margin-top:22px;font-size:17.5px;color:var(--muted);max-width:520px}
-  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
-  .note{margin-top:16px;font-size:13px;color:var(--dim)}
-  .trust{display:flex;gap:26px;margin-top:34px;flex-wrap:wrap}
-  .trust div{display:flex;flex-direction:column}
-  .trust b{font-size:20px;font-weight:800;letter-spacing:-.5px}
-  .trust span{font-size:12px;color:var(--dim)}
+  .cta{display:flex;gap:0;flex-wrap:wrap;border:1px solid var(--acid);margin:26px 0 0}
+  .cta a{flex:1;min-width:200px;padding:18px;text-align:center;text-transform:uppercase;
+    letter-spacing:.1em;font-size:13px;font-weight:700}
+  .cta a+a{border-left:1px solid var(--acid)}
+  .cta a.on{background:var(--acid);color:#000}
 
-  /* phone */
-  .phone-wrap{position:relative;display:grid;place-items:center}
-  .phone{width:288px;height:586px;border-radius:44px;background:linear-gradient(180deg,#1B2531,#0A1017);border:1px solid #2B3A4A;padding:12px;box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.06);position:relative;z-index:2}
-  .screen{height:100%;border-radius:34px;background:var(--bg);padding:20px 16px;display:flex;flex-direction:column;align-items:center;position:relative;overflow:hidden}
-  .screen::before{content:"";position:absolute;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(62,227,155,.2),transparent 66%);top:20px;filter:blur(4px)}
-  .s-head{width:100%;display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:800;position:relative}
-  .s-head b{color:var(--accent)}
-  .s-beta{font-size:8px;color:var(--accent);border:1px solid rgba(62,227,155,.35);background:rgba(62,227,155,.1);padding:2px 6px;border-radius:20px;letter-spacing:.5px}
-  .ring{width:148px;height:148px;border-radius:50%;margin-top:44px;border:2.5px solid var(--accent);display:grid;place-items:center;background:radial-gradient(circle,rgba(12,107,76,.85),rgba(11,17,24,.9));box-shadow:0 0 50px rgba(62,227,155,.35);position:relative;animation:pulse 3.2s ease-in-out infinite}
-  @keyframes pulse{0%,100%{box-shadow:0 0 34px rgba(62,227,155,.28)}50%{box-shadow:0 0 62px rgba(62,227,155,.5)}}
-  .power{width:54px;height:54px;border-radius:50%;border:3.5px solid #fff;position:relative}
-  .power::before{content:"";position:absolute;left:50%;top:-11px;width:3.5px;height:25px;background:#fff;border-radius:3px;transform:translateX(-50%)}
-  .s-state{margin-top:18px;font-size:14px;font-weight:650;position:relative}
-  .s-sub{font-size:10.5px;color:var(--muted);position:relative}
-  .s-card{width:100%;margin-top:auto;background:var(--card);border:1px solid var(--line);border-radius:15px;padding:12px;position:relative}
-  .s-cap{font-size:7.5px;letter-spacing:.8px;color:var(--muted);font-weight:800}
-  .s-name{font-size:13px;font-weight:750;margin-top:3px}
-  .s-addr{font-size:9.5px;color:var(--muted);margin-top:2px}
-  .s-ping{position:absolute;right:12px;top:26px;font-size:9px;font-weight:800;color:var(--accent);background:rgba(62,227,155,.14);padding:3px 8px;border-radius:20px}
-  .s-nav{display:flex;gap:16px;margin-top:12px;font-size:8.5px;color:var(--muted);position:relative}
-  .s-nav .on{color:var(--accent)}
-  .glow-orb{position:absolute;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(18,185,129,.28),transparent 68%);filter:blur(30px);z-index:1}
+  section{padding:52px 0;border-top:1px solid var(--line)}
+  h2{font-size:13px;text-transform:uppercase;letter-spacing:.22em;color:var(--acid);margin-bottom:22px}
 
-  /* ── strip ──────────────────────────────── */
-  .strip{border-top:1px solid rgba(34,48,63,.7);border-bottom:1px solid rgba(34,48,63,.7);background:linear-gradient(180deg,rgba(17,24,35,.6),rgba(7,10,15,.2))}
-  .strip-in{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line)}
-  .strip-in div{background:var(--bg-2);padding:22px 18px;text-align:center}
-  .strip-in b{display:block;font-size:19px;font-weight:800;letter-spacing:-.4px}
-  .strip-in span{font-size:12px;color:var(--dim)}
-  @media(max-width:760px){.strip-in{grid-template-columns:repeat(2,1fr)}}
+  table{width:100%;border-collapse:collapse}
+  td,th{border-bottom:1px solid var(--line);padding:12px 0;text-align:left;vertical-align:top;font-size:13px}
+  th{color:var(--dim);font-weight:400;text-transform:uppercase;letter-spacing:.1em;font-size:11px}
+  td:last-child,th:last-child{text-align:right;white-space:nowrap}
+  td b{font-weight:700}
 
-  /* ── sections ───────────────────────────── */
-  section{padding:82px 0}
-  .eyebrow{font-size:11.5px;font-weight:850;letter-spacing:1.5px;color:var(--accent);text-transform:uppercase}
-  h2{font-size:clamp(27px,3.5vw,40px);letter-spacing:-1.3px;margin-top:12px;font-weight:830;line-height:1.12}
-  .sub{margin-top:14px;color:var(--muted);max-width:640px;font-size:15.5px}
-  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(264px,1fr));gap:16px;margin-top:38px}
-  .card{background:linear-gradient(180deg,var(--card),rgba(17,24,35,.65));border:1px solid var(--line);border-radius:var(--radius);padding:26px;transition:.22s}
-  .card:hover{transform:translateY(-4px);border-color:var(--line-2);box-shadow:0 18px 44px rgba(0,0,0,.35)}
-  .ico{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:rgba(62,227,155,.1);border:1px solid rgba(62,227,155,.22);color:var(--accent);font-size:19px}
-  .card h3{font-size:16.5px;margin-top:16px;font-weight:750;letter-spacing:-.2px}
-  .card p{font-size:14px;color:var(--muted);margin-top:8px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:0;border:1px solid var(--line)}
+  .cell{border:1px solid var(--line);padding:20px}
+  .cell .k{font-size:32px;font-weight:800;letter-spacing:-.03em;color:var(--acid)}
+  .cell .l{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--dim);margin-top:6px}
 
-  /* ── pricing ────────────────────────────── */
-  .plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:38px}
-  .plan{position:relative;background:linear-gradient(180deg,var(--card),rgba(15,21,30,.9));border:1px solid var(--line);border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:14px;transition:.22s}
-  .plan:hover{transform:translateY(-4px)}
-  .plan.best{border-color:rgba(62,227,155,.5);box-shadow:0 0 0 1px rgba(62,227,155,.18),0 26px 60px rgba(18,185,129,.14)}
-  .plan .tag{position:absolute;top:-11px;left:24px;font-size:10px;font-weight:850;letter-spacing:.7px;color:#04140E;background:linear-gradient(150deg,#3EE39B,#12B981);padding:4px 12px;border-radius:20px}
-  .plan h3{font-size:17px;font-weight:750}
-  .plan .price{font-size:32px;font-weight:850;letter-spacing:-1px;line-height:1.1}
-  .plan .price small{font-size:13px;font-weight:600;color:var(--muted);letter-spacing:0}
-  .plan ul{list-style:none;display:flex;flex-direction:column;gap:9px;margin-top:4px}
-  .plan li{font-size:13.5px;color:var(--muted);display:flex;gap:9px}
-  .plan li::before{content:"✓";color:var(--accent);font-weight:800;flex:0 0 auto}
-  .plan .btn{margin-top:auto;width:100%}
+  .big{font-size:clamp(22px,4vw,44px);line-height:1.12;letter-spacing:-.03em;font-weight:800;
+    text-transform:uppercase;margin:8px 0 16px}
+  .big em{font-style:normal;color:var(--acid)}
 
-  /* ── steps ──────────────────────────────── */
-  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:38px;counter-reset:s}
-  .step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;position:relative}
-  .step .num{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:12.5px;font-weight:850;color:var(--accent);border:1px solid rgba(62,227,155,.32);background:rgba(62,227,155,.1)}
-  .step h3{font-size:15.5px;margin-top:15px;font-weight:740}
-  .step p{font-size:13.5px;color:var(--muted);margin-top:7px}
-  code{background:#080D13;border:1px solid var(--line);border-radius:7px;padding:2px 7px;font-family:ui-monospace,Consolas,monospace;font-size:12.5px;color:var(--accent);word-break:break-all}
+  ul.plain{list-style:none}
+  ul.plain li{border-bottom:1px solid var(--line);padding:10px 0;font-size:13px;color:var(--dim)}
+  ul.plain li b{color:var(--fg);font-weight:400}
 
-  /* ── platforms ──────────────────────────── */
-  .plat{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px;margin-top:38px}
-  .pc{background:linear-gradient(180deg,var(--card),rgba(15,21,30,.9));border:1px solid var(--line);border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:12px}
-  .pc-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
-  .pc h3{font-size:18px;font-weight:780}
-  .st{font-size:11px;font-weight:800;padding:4px 11px;border-radius:20px}
-  .st.ok{color:var(--accent);background:rgba(62,227,155,.12);border:1px solid rgba(62,227,155,.28)}
-  .st.soon{color:var(--warn);background:rgba(245,183,78,.12);border:1px solid rgba(245,183,78,.28)}
-  .pc p{font-size:13.5px;color:var(--muted)}
-  .pc .btn{margin-top:auto}
+  .promo{border:1px solid var(--acid);padding:22px;margin-top:8px}
+  .code{font-size:clamp(20px,4vw,34px);letter-spacing:.14em;font-weight:800;color:var(--acid);
+    margin:14px 0;cursor:pointer;word-break:break-all}
+  .code.locked{color:#3A3A3A;letter-spacing:.1em;font-size:16px}
+  .btn{display:inline-block;border:1px solid var(--acid);color:var(--acid);padding:12px 20px;
+    text-transform:uppercase;letter-spacing:.1em;font-size:12px;font-weight:700;margin:6px 6px 0 0;cursor:pointer;background:none}
+  .btn:disabled{opacity:.35;cursor:not-allowed}
+  .btn.on{background:var(--acid);color:#000}
+  .note{font-size:11px;color:var(--dim);margin-top:10px}
+  .copied{font-size:11px;color:var(--acid);margin-top:8px;min-height:14px}
 
-  /* ── cta band ───────────────────────────── */
-  .band{position:relative;overflow:hidden;border:1px solid rgba(62,227,155,.25);border-radius:26px;padding:48px;background:
-    radial-gradient(600px 300px at 15% 0%,rgba(62,227,155,.18),transparent 65%),
-    linear-gradient(160deg,rgba(18,185,129,.12),rgba(11,17,24,.85))}
-  .band h2{margin:0}
-  .band p{color:var(--muted);margin-top:10px;max-width:520px;font-size:15px}
-  .band-in{display:flex;gap:28px;align-items:center;justify-content:space-between;flex-wrap:wrap;position:relative}
-  .band-actions{display:flex;gap:10px;flex-wrap:wrap}
-
-  /* ── faq ────────────────────────────────── */
-  .faq{display:flex;flex-direction:column;gap:10px;margin-top:34px}
-  details{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:19px 22px;transition:.2s}
-  details[open]{border-color:var(--line-2);background:var(--card-2)}
-  summary{cursor:pointer;font-weight:680;font-size:15px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+  details{border-bottom:1px solid var(--line);padding:12px 0}
+  summary{cursor:pointer;list-style:none;text-transform:uppercase;font-size:12px;letter-spacing:.08em}
   summary::-webkit-details-marker{display:none}
-  summary::after{content:"+";color:var(--accent);font-size:20px;line-height:1}
-  details[open] summary::after{content:"–"}
-  details p{margin-top:12px;color:var(--muted);font-size:14px}
+  summary::before{content:"[+] ";color:var(--acid)}
+  details[open] summary::before{content:"[-] "}
+  details p{color:var(--dim);font-size:13px;margin-top:10px;text-transform:none;letter-spacing:0}
 
-  /* ── footer ─────────────────────────────── */
-  footer{border-top:1px solid var(--line);padding:44px 0 34px;color:var(--dim);font-size:13px}
-  .fgrid{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
-  .fnav{display:flex;gap:22px;flex-wrap:wrap}
-  .fnav a:hover{color:var(--text)}
-
-  /* floating telegram */
-  .fab{position:fixed;right:22px;bottom:22px;z-index:80;display:flex;align-items:center;gap:10px;padding:13px 18px;border-radius:999px;background:linear-gradient(150deg,#3EE39B,#12B981);color:#04140E;font-weight:800;font-size:14px;box-shadow:0 16px 40px rgba(18,185,129,.4);transition:.2s}
-  .fab:hover{transform:translateY(-3px) scale(1.02)}
-  @media(max-width:600px){.fab{right:14px;bottom:14px;padding:11px 15px;font-size:13px}}
-
-  /* ── промокод ───────────────────────────── */
-  .promo{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:center;
-    border:1px solid rgba(62,227,155,.25);border-radius:24px;padding:38px;
-    background:radial-gradient(600px 300px at 12% 0%,rgba(62,227,155,.16),transparent 65%),
-               linear-gradient(160deg,rgba(18,185,129,.1),rgba(11,17,24,.85))}
-  @media(max-width:840px){.promo{grid-template-columns:1fr;padding:26px}}
-  .promo h2{margin-top:10px}
-  .promo p{color:var(--muted);margin-top:10px;font-size:15px;max-width:460px}
-  .promo-steps{display:flex;flex-direction:column;gap:12px;margin-top:22px}
-  .pstep{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:var(--muted)}
-  .pstep b{color:var(--text)}
-  .pstep .n{flex:0 0 auto;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;
-    font-size:11px;font-weight:850;color:var(--accent);border:1px solid rgba(62,227,155,.32);background:rgba(62,227,155,.1)}
-  .promo-box{background:rgba(7,10,15,.6);border:1px solid var(--line);border-radius:18px;padding:22px;text-align:center}
-  .promo-box .cap{font-size:10px;font-weight:850;letter-spacing:1px;color:var(--muted)}
-  .code{font-family:ui-monospace,Consolas,monospace;font-size:clamp(20px,3vw,28px);font-weight:800;
-    letter-spacing:2px;color:var(--accent);margin:14px 0 6px;word-break:break-all}
-  .code.locked{color:#3B4A5C;letter-spacing:0;font-size:15px;font-weight:600;font-family:inherit}
-  .promo-box .hint{font-size:11.5px;color:var(--dim);margin-top:6px}
-  .promo-actions{display:flex;flex-direction:column;gap:9px;margin-top:16px}
-  .promo-actions .btn{width:100%}
-  .promo-actions .btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
-  .copied{color:var(--accent);font-size:12px;margin-top:8px;min-height:16px}
-
-  .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
-  .reveal.in{opacity:1;transform:none}
-  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+  footer{border-top:1px solid var(--line);padding:26px 0;font-size:11px;color:var(--dim);
+    text-transform:uppercase;letter-spacing:.1em;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .bar{background:var(--acid);color:#000;padding:10px 0;font-size:11px;text-transform:uppercase;
+    letter-spacing:.14em;font-weight:700;overflow:hidden;white-space:nowrap}
+  .bar span{display:inline-block;padding-left:100%;animation:m 18s linear infinite}
+  @keyframes m{to{transform:translateX(-100%)}}
 </style>
 </head>
 <body>
 
-<header>
-  <div class="wrap nav">
-    <a class="logo" href="#top"><i></i>fama <b>vpn</b></a>
-    <span class="beta">BETA 1.1</span>
-    <nav class="nav-links">
-      <a href="#features">Возможности</a>
-      <a href="#plans">Тарифы</a>
-      <a href="#platforms">Скачать</a>
-      <a href="#how">Подключение</a>
-      <a href="#faq">Вопросы</a>
-    </nav>
-    <a class="btn btn-tg btn-sm" href="https://t.me/openfama_bot?start=site" target="_blank" rel="noopener">Купить в Telegram</a>
-  </div>
-</header>
+<div class="bar"><span>VLESS + REALITY /// VMESS /// TROJAN /// SHADOWSOCKS /// TCP / WS / GRPC / XHTTP /// WINDOWS / ANDROID / IOS</span></div>
 
-<main id="top">
-  <!-- HERO -->
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <div class="pill-row">
-          <span class="pill hot">VLESS + Reality</span>
-          <span class="pill">Xray-core</span>
-          <span class="pill">VLESS · VMess · Trojan · Shadowsocks</span>
-        </div>
-        <h1>Интернет<br>без <span class="grad-text">границ</span></h1>
-        <p class="lead">fama vpn — быстрый VPN на современном протоколе VLESS + Reality.
-        Одна подписка на все устройства, переключение серверов в один тап, честный тест пинга.</p>
-        <div class="hero-actions">
-          <a class="btn btn-tg" href="https://t.me/openfama_bot?start=site" target="_blank" rel="noopener">Подключить через Telegram</a>
-          <a class="btn btn-primary" href="https://github.com/Famavpn/fama-site/releases/download/v1.0/FamaVPN.apk">Скачать для Android</a>
-          <a class="btn btn-ghost" href="#platforms">Все платформы</a>
-        </div>
-        <p class="note">Пробный период выдаётся в боте · Windows, Android, iOS</p>
-        <div class="trust">
-          <div><b>2</b><span>локации серверов</span></div>
-          <div><b>0 ₽</b><span>пробный доступ</span></div>
-          <div><b>3</b><span>платформы</span></div>
-          <div><b>24/7</b><span>работа серверов</span></div>
-        </div>
-      </div>
-
-      <div class="phone-wrap">
-        <div class="glow-orb"></div>
-        <div class="phone">
-          <div class="screen">
-            <div class="s-head"><span>fama <b>vpn</b></span><span class="s-beta">BETA</span></div>
-            <div class="ring"><div class="power"></div></div>
-            <div class="s-state">Подключено</div>
-            <div class="s-sub">Нажмите для отключения</div>
-            <div class="s-card">
-              <div class="s-cap">ТЕКУЩИЙ СЕРВЕР</div>
-              <div class="s-name">Германия</div>
-              <div class="s-addr">de1.famavpn.site:443</div>
-              <div class="s-ping">38 мс</div>
-            </div>
-            <div class="s-nav"><span class="on">⏻ Подключение</span><span>☷ Сервера</span><span>⚙ Настройки</span></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- STRIP -->
-  <div class="strip">
-    <div class="wrap strip-in">
-      <div><b>VLESS + Reality</b><span>маскировка под обычный TLS</span></div>
-      <div><b>Без логов</b><span>серверы не хранят историю</span></div>
-      <div><b>Подписка 1 ссылкой</b><span>серверы добавляются сами</span></div>
-      <div><b>Пинг в приложении</b><span>выбор самого быстрого</span></div>
+<div class="w">
+  <div class="r top">
+    <div class="logo">FAMA<b>_</b>VPN</div>
+    <div class="nav">
+      <a href="#rel">релизы</a>
+      <a href="#prc">тарифы</a>
+      <a href="#promo">промокод</a>
+      <a href="#faq">faq</a>
+      <a href="https://t.me/openfama_bot" target="_blank" rel="noopener">купить</a>
     </div>
   </div>
 
-  <!-- FEATURES -->
-  <section id="features">
-    <div class="wrap">
-      <div class="eyebrow">Возможности</div>
-      <h2>Всё, что нужно от VPN —<br>и ничего лишнего</h2>
-      <p class="sub">Мы убрали сложные настройки: вставил ссылку подписки — и подключился.</p>
+  <h1>СЕТЬ<br>БЕЗ<br><em>ШУМА</em></h1>
 
-      <div class="cards">
-        <div class="card"><div class="ico">⚡</div><h3>Четыре протокола</h3><p>VLESS + Reality, VMess, Trojan и Shadowsocks. Транспорты TCP, WS, gRPC, XHTTP — подходит почти под любого провайдера.</p></div>
-        <div class="card"><div class="ico">🔗</div><h3>Подписка по ссылке</h3><p>Одна ссылка от провайдера — и все серверы в приложении. Поддержка https-подписок и vless-конфигов.</p></div>
-        <div class="card"><div class="ico">🌍</div><h3>Несколько серверов</h3><p>Выбирай локацию и переключайся в один тап. Список всегда под рукой.</p></div>
-        <div class="card"><div class="ico">📶</div><h3>Тест пинга</h3><p>Показывает задержку до каждого сервера — видно, какой сейчас быстрее.</p></div>
-        <div class="card"><div class="ico">🖥</div><h3>Одна подписка — все устройства</h3><p>Windows, Android и iOS. Серверы синхронизируются через ту же ссылку.</p></div>
-        <div class="card"><div class="ico">🛡</div><h3>Системный прокси и SOCKS5</h3><p>На Windows клиент настраивает прокси сам. Для приложений есть локальные SOCKS5 и HTTP порты.</p></div>
-      </div>
+  <div class="sub">
+    <div><b>04</b> протокола</div>
+    <div><b>02</b> локации</div>
+    <div><b>03</b> платформы</div>
+    <div><b>00 ₽</b> пробный</div>
+  </div>
+
+  <div class="cta">
+    <a class="on" href="https://t.me/openfama_bot?start=v3" target="_blank" rel="noopener">Пробный доступ</a>
+    <a href="#rel">Скачать клиент</a>
+    <a href="#prc">Тарифы</a>
+  </div>
+</div>
+
+<section id="rel">
+  <div class="w">
+    <h2>/ релизы</h2>
+    <table>
+      <tr><th>платформа</th><th>файл</th><th>скачать</th></tr>
+      <tr>
+        <td><b>Windows</b><br><span style="color:#8A8A8A;font-size:11px">v1.1 · zip · 75 МБ</span></td>
+        <td>XrayClient.exe + ядро</td>
+        <td><a href="https://github.com/Famavpn/fama-site/releases/download/v1.1/fama-vpn-windows-1.1.zip">GET</a></td>
+      </tr>
+      <tr>
+        <td><b>Android</b><br><span style="color:#8A8A8A;font-size:11px">v1.0 · apk · 24 КБ</span></td>
+        <td>FamaVPN.apk</td>
+        <td><a href="https://github.com/Famavpn/fama-site/releases/download/v1.0/FamaVPN.apk">GET</a></td>
+      </tr>
+      <tr>
+        <td><b>iOS (бета)</b><br><span style="color:#8A8A8A;font-size:11px">v1.0 · ipa · 150 КБ</span></td>
+        <td>FamaVPN.ipa</td>
+        <td><a href="https://github.com/Famavpn/fama-site/releases/download/v1.0/FamaVPN.ipa">GET</a></td>
+      </tr>
+    </table>
+    <p class="note">Все сборки — из официального репозитория. Android: разрешить установку из неизвестных источников. iOS: TrollStore / Sideloadly.</p>
+  </div>
+</section>
+
+<section id="prc">
+  <div class="w">
+    <h2>/ тарифы</h2>
+    <div class="big">Пробный — <em>бесплатно</em><br>дальше — в боте</div>
+    <table>
+      <tr><th>план</th><th>что входит</th><th>цена</th></tr>
+      <tr><td><b>Пробный</b></td><td>все локации · 1 устройство</td><td><b>0 ₽</b></td></tr>
+      <tr><td><b>Месяц</b></td><td>все локации · до 3 устройств</td><td><a href="https://t.me/openfama_bot?start=v3">в боте →</a></td></tr>
+      <tr><td><b>Год</b></td><td>все локации · до 5 устройств</td><td><a href="https://t.me/openfama_bot?start=v3">в боте →</a></td></tr>
+    </table>
+    <p class="note">Цены и оплата — в @openfama_bot. Там же продление и ключи.</p>
+  </div>
+</section>
+
+<section>
+  <div class="w">
+    <h2>/ характеристики</h2>
+    <div class="grid">
+      <div class="cell"><div class="k">VLESS</div><div class="l">reality / tls</div></div>
+      <div class="cell"><div class="k">VMess</div><div class="l">ws / grpc</div></div>
+      <div class="cell"><div class="k">Trojan</div><div class="l">tls</div></div>
+      <div class="cell"><div class="k">SS</div><div class="l">shadowsocks</div></div>
     </div>
-  </section>
+    <ul class="plain" style="margin-top:24px">
+      <li><b>Транспорты:</b> TCP, WebSocket, gRPC, XHTTP, HTTPUpgrade</li>
+      <li><b>Подписка:</b> одна ссылка — все серверы</li>
+      <li><b>Пинг:</b> замер задержки до каждого сервера</li>
+      <li><b>Windows:</b> системный прокси + SOCKS5/HTTP</li>
+    </ul>
+  </div>
+</section>
 
-  <!-- PLANS -->
-  <section id="plans">
-    <div class="wrap">
-      <div class="eyebrow">Тарифы</div>
-      <h2>Выбери доступ</h2>
-      <p class="sub">Оплата и выдача ключа — в Telegram-боте. Там же бесплатный пробный период.</p>
-
-      <div class="plans">
-        <div class="plan">
-          <h3>Пробный</h3>
-          <div class="price">0 ₽ <small>/ тест</small></div>
-          <ul>
-            <li>Все локации на время теста</li>
-            <li>1 устройство</li>
-            <li>Выдача ключа в боте</li>
-            <li>Без привязки карты</li>
-          </ul>
-          <a class="btn btn-ghost" href="https://t.me/openfama_bot?start=site" target="_blank" rel="noopener">Получить в боте</a>
-        </div>
-
-        <div class="plan best">
-          <span class="tag">ВЫГОДНО</span>
-          <h3>Месяц</h3>
-          <div class="price">по запросу <small>/ 30 дней</small></div>
-          <ul>
-            <li>Все локации</li>
-            <li>До 3 устройств</li>
-            <li>Приоритетные серверы</li>
-            <li>Продление в один клик</li>
-          </ul>
-          <a class="btn btn-tg" href="https://t.me/openfama_bot?start=site" target="_blank" rel="noopener">Оформить в Telegram</a>
-        </div>
-
-        <div class="plan">
-          <h3>Год</h3>
-          <div class="price">по запросу <small>/ 365 дней</small></div>
-          <ul>
-            <li>Все локации</li>
-            <li>До 5 устройств</li>
-            <li>Новые серверы без доплат</li>
-            <li>Поддержка в приоритете</li>
-          </ul>
-          <a class="btn btn-ghost" href="https://t.me/openfama_bot?start=site" target="_blank" rel="noopener">Узнать цену</a>
-        </div>
-      </div>
-      <p class="note">Актуальные цены и условия — в боте: они обновляются там, без перезагрузки сайта.</p>
+<section id="promo">
+  <div class="w">
+    <h2>/ промокод</h2>
+    <p style="color:#8A8A8A;font-size:13px;max-width:620px">
+      Код выдаётся ботом после подписки на канал — он же его и принимает при оплате.
+      Никакой генерации в браузере: только настоящие, учтённые ботом коды.
+    </p>
+    <div class="promo">
+      <div style="font-size:11px;letter-spacing:.16em;color:#8A8A8A">СТАТУС</div>
+      <div class="code locked" id="code">НЕ ЗАПРОШЕН</div>
+      <div class="note" id="hint">Нажми «Получить код в боте» — бот проверит подписку и выдаст код.</div>
+      <a class="btn on" href="https://t.me/openfama_bot?start=promo" target="_blank" rel="noopener">Получить код в боте</a>
+      <a class="btn" href="https://t.me/famavpn_news" target="_blank" rel="noopener">Канал</a>
     </div>
-  </section>
+    <p class="note">Код одноразовый и привязан к твоему Telegram-аккаунту.</p>
+  </div>
+</section>
 
-  <!-- PLATFORMS -->
-  <section id="platforms">
-    <div class="wrap">
-      <div class="eyebrow">Платформы</div>
-      <h2>Скачать fama vpn</h2>
-      <p class="sub">Один список серверов на всех устройствах — через одну ссылку подписки.</p>
-
-      <div class="plat">
-        <div class="pc">
-          <div class="pc-top"><h3>Android</h3><span class="st ok">APK · 24 КБ</span></div>
-          <p>Скачай APK и установи. Разреши установку из неизвестных источников — приложение подписано, но не из Google Play.</p>
-          <a class="btn btn-primary" href="https://github.com/Famavpn/fama-site/releases/download/v1.0/FamaVPN.apk">Скачать APK</a>
-        </div>
-        <div class="pc">
-          <div class="pc-top"><h3>Windows</h3><span class="st ok">ZIP · 75 МБ</span></div>
-          <p>Распакуй архив и запусти <code>XrayClient.exe</code>. Ядро Xray и гео-базы уже внутри.</p>
-          <a class="btn btn-primary" href="https://github.com/Famavpn/fama-site/releases/download/v1.1/fama-vpn-windows-1.1.zip">Скачать для Windows</a>
-        </div>
-        <div class="pc">
-          <div class="pc-top"><h3>iPhone / iPad</h3><span class="st soon">Бета · IPA</span></div>
-          <p>IPA для TrollStore или Sideloadly. Туннель появится после подключения NetworkExtension.</p>
-          <a class="btn btn-ghost" href="https://github.com/Famavpn/fama-site/releases/download/v1.0/FamaVPN.ipa">Скачать IPA</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- HOW -->
-  <section id="how">
-    <div class="wrap">
-      <div class="eyebrow">Подключение</div>
-      <h2>Три шага</h2>
-      <p class="sub">От оплаты до рабочего соединения — меньше минуты.</p>
-
-      <div class="steps">
-        <div class="step"><div class="num">1</div><h3>Открой бота</h3><p>Нажми «Купить в Telegram» — бот выдаст пробный доступ или оформит подписку.</p></div>
-        <div class="step"><div class="num">2</div><h3>Скопируй ссылку</h3><p>Бот пришлёт ссылку подписки вида <code>https://…/sub?token=…</code>.</p></div>
-        <div class="step"><div class="num">3</div><h3>Вставь в приложение</h3><p>В fama vpn нажми «Вставить» → серверы появятся сами. Выбери лучший по пингу и подключись.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CTA -->
-  <section>
-    <div class="wrap">
-      <div class="band">
-        <div class="band-in">
-          <div>
-            <div class="eyebrow">Готов начать?</div>
-            <h2>Подключение за 1 минуту</h2>
-            <p>Пробный доступ бесплатно. Ключ и оплата — в Telegram-боте, без регистраций и личных кабинетов.</p>
-          </div>
-          <div class="band-actions">
-            <a class="btn btn-tg" href="https://t.me/openfama_bot?start=site" target="_blank" rel="noopener">Открыть бота</a>
-            <a class="btn btn-ghost" href="#platforms">Скачать приложение</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- PROMO CODE -->
-  <section id="promo">
-    <div class="wrap">
-      <div class="promo">
-        <div>
-          <div class="eyebrow">Бонус</div>
-          <h2>Промокод за подписку</h2>
-          <p>Подпишись на наш Telegram-канал — и получи промокод на скидку. Он активируется в боте при покупке.</p>
-          <div class="promo-steps">
-            <div class="pstep"><span class="n">1</span><div><b>Подпишись на @famavpn_news</b> — кнопка справа откроет Telegram.</div></div>
-            <div class="pstep"><span class="n">2</span><div><b>Вернись на сайт</b> — кнопка «Получить промокод» станет активной.</div></div>
-            <div class="pstep"><span class="n">3</span><div><b>Отправь код боту</b> при оформлении — скидка применится.</div></div>
-          </div>
-        </div>
-
-        <div class="promo-box">
-          <div class="cap">ТВОЙ ПРОМОКОД</div>
-          <div class="code locked" id="promoCode">•••• — ••••</div>
-          <div class="hint" id="promoHint">Откроется после подписки на канал</div>
-
-          <div class="promo-actions">
-            <a class="btn btn-tg" id="promoSub" href="https://t.me/openfama_bot?start=site"
-               target="_blank" rel="noopener">Подписаться на канал</a>
-            <button class="btn btn-primary" id="promoGet" disabled>Получить промокод</button>
-            <a class="btn btn-ghost" id="promoUse" href="https://t.me/openfama_bot?start=site"
-               target="_blank" rel="noopener" style="display:none">Активировать в боте</a>
-          </div>
-
-          <div class="copied" id="promoCopied"></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- FAQ -->
-  <section id="faq">
-    <div class="wrap">
-      <div class="eyebrow">Вопросы</div>
-      <h2>Частые вопросы</h2>
-
-      <div class="faq">
-        <details>
-          <summary>Как купить доступ?</summary>
-          <p>Через Telegram-бота: <a href="https://t.me/openfama_bot?start=site" target="_blank" rel="noopener" style="color:var(--accent)">@openfama_bot</a>. Там же бесплатный пробный период, оплата и продление. После оплаты бот выдаёт ссылку подписки.</p>
-        </details>
-        <details>
-          <summary>Что делать после покупки?</summary>
-          <p>Скопировать ссылку подписки из бота и вставить её в приложение кнопкой «Вставить». Серверы добавятся автоматически — останется выбрать нужный.</p>
-        </details>
-        <details>
-          <summary>Можно ли разместить этот сайт на том же сервере, что и VPN?</summary>
-          <p>Да. Статический сайт живёт рядом с Xray на одном VPS. Важно не занять порт VPN: если Reality слушает 443, сайт ставят на поддомен или другой порт. Пример конфига Nginx — в файле <code>deploy/nginx-fama.conf</code>.</p>
-        </details>
-        <details>
-          <summary>Почему на iPhone не поднимается соединение?</summary>
-          <p>На iOS VPN обязан работать через расширение NetworkExtension (Packet Tunnel), которое подписывается платным Apple Developer аккаунтом. В бете собран интерфейс, подписки и пинг — туннель появится после подключения движка.</p>
-        </details>
-        <details>
-          <summary>Что за протоколы поддерживаются?</summary>
-          <p>VLESS с Reality или TLS, транспорты TCP, WebSocket, gRPC, XHTTP и HTTPUpgrade. Этого достаточно для большинства современных провайдеров.</p>
-        </details>
-        <details>
-          <summary>Есть ли пробный период?</summary>
-          <p>Да, выдаётся ботом — без карты и обязательств. Достаточно открыть <a href="https://t.me/openfama_bot?start=site" target="_blank" rel="noopener" style="color:var(--accent)">бота</a> и нажать «Пробный доступ».</p>
-        </details>
-      </div>
-    </div>
-  </section>
-</main>
+<section id="faq">
+  <div class="w">
+    <h2>/ faq</h2>
+    <details><summary>Как купить</summary><p>Открой @openfama_bot → «Пробный» или тариф → оплата → ссылка подписки. Вставь её в приложение кнопкой «Вставить».</p></details>
+    <details><summary>Почему на iPhone нет туннеля</summary><p>VPN на iOS работает только через NetworkExtension с платной подписью Apple. В бете — интерфейс, подписки и пинг.</p></details>
+    <details><summary>Что не работает</summary><p>Поддержка: @famavpn_help_bot</p></details>
+  </div>
+</section>
 
 <footer>
-  <div class="wrap fgrid">
-    <a class="logo" href="#top" style="font-size:18px"><i style="width:22px;height:22px"></i>fama <b>vpn</b></a>
-    <nav class="fnav">
-      <a href="#features">Возможности</a>
-      <a href="#plans">Тарифы</a>
-      <a href="#platforms">Скачать</a>
-      <a href="https://t.me/openfama_bot?start=site" target="_blank" rel="noopener">Telegram-бот</a>
-      <a href="https://github.com/Famavpn/fama-site/releases/tag/v1.0" target="_blank" rel="noopener">Релизы</a><a href="https://t.me/famavpn_help_bot" target="_blank" rel="noopener">Поддержка</a>
-    </nav>
-    <div>© 2026 fama vpn · beta 1.1</div>
+  <div class="w" style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap">
+    <div>FAMA_VPN © 2026</div>
+    <div>
+      <a href="https://t.me/openfama_bot">BOT</a> ·
+      <a href="https://t.me/famavpn_news">CHANNEL</a> ·
+      <a href="https://famavpn.github.io/fama-site/">V1</a> ·
+      <a href="https://famavpn.github.io/fama-site/v2/">V2</a>
+    </div>
   </div>
 </footer>
 
-<a class="fab" href="https://t.me/openfama_bot?start=site" target="_blank" rel="noopener">✈ Купить в Telegram</a>
-
-<script>
-  const els = document.querySelectorAll('.card,.pc,.plan,.step,details,.band');
-  const io = new IntersectionObserver((entries)=>{
-    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
-  },{threshold:.12});
-  els.forEach(el=>{ el.classList.add('reveal'); io.observe(el); });
-
-  // плавное появление заголовков
-  document.querySelectorAll('h2,.sub,.eyebrow').forEach((el,i)=>{
-    el.style.transition='opacity .6s ease, transform .6s ease';
-    el.style.opacity=0; el.style.transform='translateY(10px)';
-    setTimeout(()=>{ el.style.opacity=1; el.style.transform='none'; }, 60*i%400);
-  });
-</script>
-<script>
-  /* ── промокод за подписку ───────────────────────────────
-     ВАЖНО: замените CHANNEL_URL на ссылку вашего Telegram-канала
-     (канал @famavpn_news)     */
-  const CHANNEL_URL = "https://t.me/famavpn_news";
-  const BOT_URL = "https://t.me/openfama_bot";
-
-  const subLink = document.getElementById('promoSub');
-  const getBtn  = document.getElementById('promoGet');
-  const codeEl  = document.getElementById('promoCode');
-  const hintEl  = document.getElementById('promoHint');
-  const useEl   = document.getElementById('promoUse');
-  const copied  = document.getElementById('promoCopied');
-
-  if (subLink) subLink.href = CHANNEL_URL;
-
-  let subscribed = false;
-  let current = null;
-
-  function makeCode() {
-    const a = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-    let s = '';
-    for (let i = 0; i < 8; i++) s += a[Math.floor(Math.random() * a.length)];
-    return 'FAMA-' + s.slice(0, 4) + '-' + s.slice(4);
-  }
-
-  function render(code) {
-    current = code;
-    codeEl.textContent = code;
-    codeEl.classList.remove('locked');
-    hintEl.textContent = 'Нажми на код, чтобы скопировать';
-    useEl.style.display = 'flex';
-    useEl.href = BOT_URL + '?start=promo_' + encodeURIComponent(code);
-    getBtn.textContent = 'Получить новый код';
-  }
-
-  if (subLink) {
-    subLink.addEventListener('click', () => {
-      subscribed = true;
-      getBtn.disabled = false;
-      hintEl.textContent = 'Спасибо! Теперь получи промокод →';
-    });
-  }
-
-  if (getBtn) {
-    getBtn.addEventListener('click', () => {
-      if (!subscribed && !current) return;
-      const code = makeCode();
-      try { localStorage.setItem('fama_promo', code); } catch (e) {}
-      render(code);
-      copied.textContent = '';
-    });
-  }
-
-  if (codeEl) {
-    codeEl.style.cursor = 'pointer';
-    codeEl.addEventListener('click', async () => {
-      if (!current) return;
-      try {
-        await navigator.clipboard.writeText(current);
-        copied.textContent = 'Скопировано: ' + current;
-      } catch (e) {
-        copied.textContent = 'Выдели и скопируй код вручную';
-      }
-    });
-  }
-
-  try {
-    const saved = localStorage.getItem('fama_promo');
-    if (saved && codeEl) render(saved);
-  } catch (e) {}
-</script>
 </body>
 </html>
