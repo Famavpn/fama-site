@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>fama vpn — быстрый VPN на VLESS + Reality</title>
+<meta name="description" content="fama vpn — клиент для Windows, Android и iOS. Протокол VLESS + Reality на ядре Xray: быстро, стабильно, с импортом подписки по ссылке.">
+<style>
+  :root{
+    --bg:#0a0e13; --bg-soft:#10151c; --card:#171e27; --card-hi:#1f2833;
+    --border:#28323f; --text:#edf2f8; --muted:#8894a4;
+    --accent:#3ed694; --accent-dark:#1a5c44; --warn:#f0b250;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg); color:var(--text);
+    font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif;
+    -webkit-font-smoothing:antialiased; overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    backdrop-filter:blur(14px);background:rgba(10,14,19,.82);
+    border-bottom:1px solid var(--border);
+  }
+  .nav{display:flex;align-items:center;gap:28px;height:68px}
+  .logo{font-size:21px;font-weight:800;letter-spacing:-.5px}
+  .logo b{color:var(--accent);font-weight:800}
+  .beta{
+    font-size:9px;font-weight:700;letter-spacing:.6px;color:var(--accent);
+    border:1px solid rgba(62,214,148,.35);background:rgba(62,214,148,.1);
+    padding:2px 7px;border-radius:20px;vertical-align:middle;margin-left:6px;
+  }
+  .nav-links{display:flex;gap:26px;margin-left:auto;font-size:14px;color:var(--muted)}
+  .nav-links a:hover{color:var(--text)}
+  .nav-cta{
+    background:var(--accent-dark);color:#fff;font-size:14px;font-weight:600;
+    padding:10px 20px;border-radius:11px;transition:.2s;
+  }
+  .nav-cta:hover{background:#217a5b}
+  @media(max-width:820px){.nav-links{display:none}}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;padding:96px 0 72px;overflow:hidden}
+  .glow{
+    position:absolute;width:760px;height:760px;border-radius:50%;
+    background:radial-gradient(circle,rgba(62,214,148,.16),transparent 62%);
+    top:-320px;left:50%;transform:translateX(-50%);pointer-events:none;
+  }
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;position:relative}
+  @media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:40px}}
+  h1{font-size:clamp(34px,5vw,58px);line-height:1.08;letter-spacing:-1.8px;font-weight:800}
+  h1 span{color:var(--accent)}
+  .lead{margin-top:20px;font-size:17px;color:var(--muted);max-width:520px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+  .chip{
+    font-size:12px;font-weight:600;color:var(--muted);
+    border:1px solid var(--border);background:var(--card);
+    padding:6px 12px;border-radius:20px;
+  }
+  .chip.on{color:var(--accent);border-color:rgba(62,214,148,.35);background:rgba(62,214,148,.08)}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;
+    padding:14px 24px;border-radius:13px;font-weight:600;font-size:15px;
+    transition:.2s;border:1px solid transparent;cursor:pointer;
+  }
+  .btn-primary{background:var(--accent);color:#06231a}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(62,214,148,.25)}
+  .btn-ghost{background:var(--card);border-color:var(--border);color:var(--text)}
+  .btn-ghost:hover{background:var(--card-hi);transform:translateY(-2px)}
+  .note{margin-top:14px;font-size:12.5px;color:var(--muted)}
+
+  /* ---------- phone ---------- */
+  .phone{
+    width:290px;height:590px;margin:0 auto;border-radius:42px;
+    background:linear-gradient(180deg,#1b2430,#0d1219);
+    border:1px solid #2b3644;padding:13px;position:relative;
+    box-shadow:0 40px 90px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.06);
+  }
+  .glass{
+    height:100%;border-radius:32px;background:var(--bg);
+    display:flex;flex-direction:column;align-items:center;
+    padding:22px 18px;position:relative;overflow:hidden;
+  }
+  .glass::after{
+    content:"";position:absolute;width:300px;height:300px;border-radius:50%;
+    background:radial-gradient(circle,rgba(62,214,148,.22),transparent 65%);
+    top:40px;filter:blur(6px);
+  }
+  .phead{display:flex;width:100%;justify-content:space-between;align-items:center;font-size:13px;font-weight:800;position:relative;z-index:1}
+  .phead b{color:var(--accent)}
+  .pdot{font-size:9px;font-weight:700;color:var(--accent);border:1px solid rgba(62,214,148,.3);
+    background:rgba(62,214,148,.1);border-radius:20px;padding:2px 6px}
+  .ring{
+    width:150px;height:150px;border-radius:50%;margin-top:54px;
+    border:2.5px solid var(--accent);display:grid;place-items:center;
+    background:radial-gradient(circle,rgba(26,92,68,.75),rgba(16,21,28,.9));
+    box-shadow:0 0 44px rgba(62,214,148,.32);position:relative;z-index:1;
+  }
+  .power{width:56px;height:56px;border-radius:50%;border:3.5px solid #fff;position:relative}
+  .power::before{content:"";position:absolute;left:50%;top:-11px;width:3.5px;height:26px;
+    background:#fff;border-radius:3px;transform:translateX(-50%)}
+  .pstate{margin-top:20px;font-size:14px;font-weight:600;position:relative;z-index:1}
+  .psub{font-size:10.5px;color:var(--muted);position:relative;z-index:1}
+  .pcard{
+    width:100%;margin-top:auto;background:var(--card);border:1px solid var(--border);
+    border-radius:14px;padding:12px;position:relative;z-index:1;
+  }
+  .pcap{font-size:7.5px;letter-spacing:.7px;color:var(--muted);font-weight:700}
+  .pname{font-size:13px;font-weight:700;margin-top:3px}
+  .paddr{font-size:9.5px;color:var(--muted);margin-top:2px}
+  .ping{
+    position:absolute;right:12px;top:26px;font-size:9px;font-weight:700;color:var(--accent);
+    background:rgba(62,214,148,.14);padding:3px 8px;border-radius:20px;
+  }
+  .pnav{
+    display:flex;gap:18px;margin-top:12px;font-size:8.5px;color:var(--muted);
+    position:relative;z-index:1;
+  }
+  .pnav .act{color:var(--accent)}
+
+  /* ---------- sections ---------- */
+  section{padding:76px 0;border-top:1px solid rgba(40,50,63,.55)}
+  .eyebrow{font-size:11px;font-weight:800;letter-spacing:1.4px;color:var(--accent);text-transform:uppercase}
+  h2{font-size:clamp(26px,3.4vw,38px);letter-spacing:-1px;margin-top:10px;font-weight:800}
+  .sub{margin-top:12px;color:var(--muted);max-width:620px;font-size:15.5px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:36px}
+  .card{
+    background:var(--card);border:1px solid var(--border);border-radius:18px;
+    padding:24px;transition:.22s;
+  }
+  .card:hover{border-color:#3a4859;transform:translateY(-3px)}
+  .ico{
+    width:40px;height:40px;border-radius:12px;display:grid;place-items:center;
+    background:rgba(62,214,148,.12);color:var(--accent);font-size:18px;font-weight:800;
+  }
+  .card h3{font-size:16px;margin-top:14px;font-weight:700}
+  .card p{font-size:13.5px;color:var(--muted);margin-top:7px}
+
+  /* ---------- platforms ---------- */
+  .plat{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:36px}
+  .pcardx{
+    background:var(--card);border:1px solid var(--border);border-radius:18px;padding:26px;
+    display:flex;flex-direction:column;gap:12px;
+  }
+  .pcardx h3{font-size:18px;font-weight:700}
+  .pill{font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;width:max-content}
+  .ok{color:var(--accent);background:rgba(62,214,148,.12)}
+  .soon{color:var(--warn);background:rgba(240,178,80,.12)}
+  .pcardx p{font-size:13px;color:var(--muted)}
+  .pcardx .btn{margin-top:auto;padding:11px 18px;font-size:13.5px}
+
+  /* ---------- steps ---------- */
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:36px}
+  .step{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:24px;position:relative}
+  .num{
+    font-size:12px;font-weight:800;color:var(--accent);border:1px solid rgba(62,214,148,.3);
+    background:rgba(62,214,148,.1);width:26px;height:26px;border-radius:50%;
+    display:grid;place-items:center;
+  }
+  .step h3{font-size:15px;margin-top:14px;font-weight:700}
+  .step p{font-size:13px;color:var(--muted);margin-top:6px}
+  code{
+    background:#0d1319;border:1px solid var(--border);border-radius:6px;
+    padding:2px 6px;font-family:Consolas,monospace;font-size:12px;color:var(--accent);
+    word-break:break-all;
+  }
+
+  /* ---------- faq ---------- */
+  .faq{margin-top:32px;display:flex;flex-direction:column;gap:10px}
+  details{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px 22px}
+  details[open]{border-color:#3a4859}
+  summary{cursor:pointer;font-weight:600;font-size:15px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";color:var(--accent);font-size:20px;line-height:1}
+  details[open] summary::after{content:"–"}
+  details p{margin-top:12px;color:var(--muted);font-size:14px}
+
+  /* ---------- footer ---------- */
+  footer{border-top:1px solid var(--border);padding:40px 0;color:var(--muted);font-size:13px}
+  .fgrid{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+  .cta-band{
+    background:linear-gradient(135deg,rgba(30,120,86,.25),rgba(23,30,39,.6));
+    border:1px solid rgba(62,214,148,.2);border-radius:24px;padding:44px;
+    display:flex;gap:26px;align-items:center;justify-content:space-between;flex-wrap:wrap;
+  }
+  .cta-band h2{margin:0}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="logo">fama <b>vpn</b><span class="beta">BETA</span></div>
+    <nav class="nav-links">
+      <a href="#features">Возможности</a>
+      <a href="#platforms">Платформы</a>
+      <a href="#how">Как подключиться</a>
+      <a href="#faq">Вопросы</a>
+    </nav>
+    <a class="nav-cta" href="#platforms">Скачать</a>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="glow"></div>
+    <div class="wrap hero-grid">
+      <div>
+        <h1>Интернет<br>без <span>границ</span></h1>
+        <p class="lead">
+          fama vpn — клиент на ядре Xray с протоколом VLESS + Reality.
+          Один аккаунт, несколько серверов, подключение в один клик.
+        </p>
+        <div class="chips">
+          <span class="chip on">VLESS + Reality</span>
+          <span class="chip">Xray-core</span>
+          <span class="chip">TCP · WS · gRPC · XHTTP</span>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#platforms">⬇ Скачать приложение</a>
+          <a class="btn btn-ghost" href="#how">Как подключиться</a>
+        </div>
+        <p class="note">Windows уже доступен · Android и iOS в разработке</p>
+      </div>
+
+      <div class="phone">
+        <div class="glass">
+          <div class="phead"><span>fama <b>vpn</b></span><span class="pdot">BETA</span></div>
+          <div class="ring"><div class="power"></div></div>
+          <div class="pstate">Не подключено</div>
+          <div class="psub">Нажмите для подключения</div>
+          <div class="pcard">
+            <div class="pcap">ТЕКУЩИЙ СЕРВЕР</div>
+            <div class="pname">🇩🇪 Германия</div>
+            <div class="paddr">de1.example.com:443</div>
+            <div class="ping">42 мс</div>
+          </div>
+          <div class="pnav">
+            <span class="act">⏻ Подключение</span><span>☷ Сервера</span><span>⚙ Настройки</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features">
+    <div class="wrap">
+      <div class="eyebrow">Возможности</div>
+      <h2>Всё, что нужно от VPN</h2>
+      <p class="sub">Никаких лишних настроек: вставил ссылку подписки — и подключился.</p>
+
+      <div class="cards">
+        <div class="card">
+          <div class="ico">⚡</div>
+          <h3>VLESS + Reality</h3>
+          <p>Современный протокол с маскировкой под обычный TLS-трафик. Работает стабильно и быстро.</p>
+        </div>
+        <div class="card">
+          <div class="ico">📋</div>
+          <h3>Подписка по ссылке</h3>
+          <p>Одна ссылка от провайдера — и все серверы в приложении. Поддерживаются https-подписки и vless-конфиги.</p>
+        </div>
+        <div class="card">
+          <div class="ico">🌍</div>
+          <h3>Несколько серверов</h3>
+          <p>Выбирай страну и переключайся между серверами в один тап. Список всегда под рукой.</p>
+        </div>
+        <div class="card">
+          <div class="ico">📶</div>
+          <h3>Тест пинга</h3>
+          <p>Показывает задержку до каждого сервера, чтобы выбрать самый быстрый.</p>
+        </div>
+        <div class="card">
+          <div class="ico">🖥</div>
+          <h3>Один аккаунт — все устройства</h3>
+          <p>Windows, Android и iOS. Настройки и серверы синхронизируются подпиской.</p>
+        </div>
+        <div class="card">
+          <div class="ico">🔒</div>
+          <h3>Системный прокси и SOCKS5</h3>
+          <p>На Windows клиент сам настраивает прокси. Есть локальные SOCKS5 и HTTP порты для приложений.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLATFORMS -->
+  <section id="platforms">
+    <div class="wrap">
+      <div class="eyebrow">Платформы</div>
+      <h2>Скачать fama vpn</h2>
+      <p class="sub">Один и тот же интерфейс и один список серверов на всех устройствах.</p>
+
+      <div class="plat">
+        <div class="pcardx">
+          <h3>Windows</h3>
+          <span class="pill ok">Готово</span>
+          <p>Установщик не нужен: распакуй папку и запусти <code>XrayClient.exe</code>. Внутри уже есть ядро Xray.</p>
+          <a class="btn btn-primary" href="#" data-dl="windows">⬇ Скачать для Windows</a>
+        </div>
+        <div class="pcardx">
+          <h3>Android</h3>
+          <span class="pill soon">В разработке</span>
+          <p>APK с тем же интерфейсом. Туннель через VpnService и ядро Xray для Android.</p>
+          <a class="btn btn-ghost" href="#faq">Скоро</a>
+        </div>
+        <div class="pcardx">
+          <h3>iPhone / iPad</h3>
+          <span class="pill soon">Бета-интерфейс</span>
+          <p>Приложение собирается из исходников. Полный туннель требует расширения NetworkExtension и подписи Apple.</p>
+          <a class="btn btn-ghost" href="#faq">Подробнее</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW -->
+  <section id="how">
+    <div class="wrap">
+      <div class="eyebrow">Как подключиться</div>
+      <h2>Три шага</h2>
+      <p class="sub">Настройка занимает меньше минуты — нужна только ссылка от провайдера.</p>
+
+      <div class="steps">
+        <div class="step">
+          <div class="num">1</div>
+          <h3>Получи ссылку</h3>
+          <p>Ссылка подписки выглядит так:<br><code>https://provider/sub?token=…</code></p>
+        </div>
+        <div class="step">
+          <div class="num">2</div>
+          <h3>Вставь в приложение</h3>
+          <p>Кнопка «Вставить» → приложение само загрузит все серверы из подписки.</p>
+        </div>
+        <div class="step">
+          <div class="num">3</div>
+          <h3>Нажми «Подключить»</h3>
+          <p>Выбери сервер, нажми круглую кнопку — и всё. Пинг покажет скорость отклика.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="eyebrow">Вопросы</div>
+      <h2>Частые вопросы</h2>
+
+      <div class="faq">
+        <details>
+          <summary>Можно ли разместить этот сайт на том же сервере, что и VPN?</summary>
+          <p>Да. Статический сайт спокойно живёт рядом с Xray на одном VPS. Важно только не занять порт, который слушает VPN: если Reality работает на 443, сайт лучше повесить на отдельный поддомен либо на другой порт (например, 8080) за обратным прокси, а при желании — прикрыть CDN. Готовый конфиг Nginx лежит в файле <code>deploy/nginx-fama.conf</code>.</p>
+        </details>
+        <details>
+          <summary>Почему на iPhone не поднимается соединение?</summary>
+          <p>На iOS VPN обязан работать через расширение NetworkExtension (Packet Tunnel), а его можно подписать только платным Apple Developer аккаунтом. В бете собран интерфейс, подписки и пинг — сам туннель появится, когда будет подключён движок и подписано расширение.</p>
+        </details>
+        <details>
+          <summary>Когда будет Android?</summary>
+          <p>Следующий шаг после сайта. Нужен APK с VpnService и ядром Xray; интерфейс будет тот же, что на Windows.</p>
+        </details>
+        <details>
+          <summary>Где взять ссылку подписки?</summary>
+          <p>Её выдаёт провайдер или панель управления VPN. Если ты поднимаешь свой сервер, ссылку формирует панель (например, 3x-ui) или конфиг Xray.</p>
+        </details>
+        <details>
+          <summary>Что за протоколы поддерживаются?</summary>
+          <p>VLESS с Reality или TLS, транспорты TCP, WebSocket, gRPC, XHTTP и HTTPUpgrade. Это покрывает большинство современных провайдеров.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section>
+    <div class="wrap">
+      <div class="cta-band">
+        <div>
+          <h2>Готов попробовать?</h2>
+          <p class="sub" style="margin-top:8px">Скачай клиент и вставь ссылку подписки — серверы появятся автоматически.</p>
+        </div>
+        <a class="btn btn-primary" href="#platforms">Перейти к загрузке</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap fgrid">
+    <div class="logo">fama <b>vpn</b></div>
+    <div>© 2026 fama vpn · бета</div>
+  </div>
+</footer>
+
+<script>
+  // Плавное появление карточек
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = 1;
+        e.target.style.transform = 'none';
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.card, .pcardx, .step, details').forEach(el => {
+    el.style.opacity = 0;
+    el.style.transform = 'translateY(14px)';
+    el.style.transition = 'opacity .5s ease, transform .5s ease';
+    io.observe(el);
+  });
+
+  // Заглушка для кнопки скачивания Windows
+  document.querySelectorAll('[data-dl]').forEach(a => {
+    a.addEventListener('click', (ev) => {
+      ev.preventDefault();
+      alert('Ссылка на сборку появится здесь после публикации файла на сервере.');
+    });
+  });
+</script>
+</body>
+</html>
