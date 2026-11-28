@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>fama vpn — промо-ролик</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%;background:#05080C;overflow:hidden;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
+  .stage{position:relative;height:100vh;display:grid;place-items:center;overflow:hidden;
+    background:radial-gradient(700px 500px at 50% 20%,rgba(62,227,155,.18),transparent 70%),
+               radial-gradient(600px 500px at 80% 80%,rgba(62,168,227,.12),transparent 70%),#05080C}
+
+  /* сцены */
+  .scene{position:absolute;inset:0;display:grid;place-items:center;opacity:0;
+    animation:scene 20s linear infinite}
+  .s1{animation-delay:0s}.s2{animation-delay:4s}.s3{animation-delay:8s}
+  .s4{animation-delay:12s}.s5{animation-delay:16s}
+  @keyframes scene{
+    0%{opacity:0;transform:scale(.98)}
+    2%{opacity:1;transform:scale(1)}
+    18%{opacity:1;transform:scale(1)}
+    20%{opacity:0;transform:scale(1.02)}
+    100%{opacity:0}
+  }
+
+  .t1{font-size:clamp(38px,7vw,92px);font-weight:850;letter-spacing:-3px;color:#F2F6FB;text-align:center;line-height:1.02}
+  .t1 span{background:linear-gradient(100deg,#3EE39B,#7BE7C0 45%,#3EA8E3);
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .t2{font-size:clamp(20px,2.6vw,30px);color:#8A99AC;margin-top:22px;text-align:center}
+
+  /* телефон */
+  .phone{width:272px;height:552px;border-radius:44px;padding:11px;
+    background:linear-gradient(180deg,#1B2531,#0A1017);border:1px solid #2B3A4A;
+    box-shadow:0 40px 90px rgba(0,0,0,.65),0 0 80px rgba(62,227,155,.16)}
+  .screen{height:100%;border-radius:34px;background:#070A0F;padding:18px 15px;
+    display:flex;flex-direction:column;align-items:center;position:relative;overflow:hidden}
+  .screen::before{content:"";position:absolute;width:300px;height:300px;border-radius:50%;
+    background:radial-gradient(circle,rgba(62,227,155,.22),transparent 66%);top:10px;filter:blur(3px)}
+  .shead{width:100%;display:flex;justify-content:space-between;font-size:12px;font-weight:800;color:#F2F6FB;position:relative}
+  .shead b{color:#3EE39B}
+  .sbeta{font-size:7.5px;color:#3EE39B;border:1px solid rgba(62,227,155,.35);background:rgba(62,227,155,.1);padding:2px 6px;border-radius:20px}
+  .ring{width:140px;height:140px;border-radius:50%;margin-top:38px;border:2.5px solid #3EE39B;
+    display:grid;place-items:center;background:radial-gradient(circle,rgba(12,107,76,.9),rgba(11,17,24,.95));
+    box-shadow:0 0 60px rgba(62,227,155,.45);position:relative;animation:pulp 2.6s ease-in-out infinite}
+  @keyframes pulp{0%,100%{box-shadow:0 0 34px rgba(62,227,155,.3)}50%{box-shadow:0 0 78px rgba(62,227,155,.62)}}
+  .power{width:50px;height:50px;border-radius:50%;border:3.4px solid #fff;position:relative}
+  .power::before{content:"";position:absolute;left:50%;top:-10px;width:3.4px;height:23px;background:#fff;border-radius:3px;transform:translateX(-50%)}
+  .st{margin-top:16px;font-size:13px;font-weight:650;color:#3EE39B;position:relative}
+  .ssub{font-size:10px;color:#8A99AC;position:relative}
+  .scard{width:100%;margin-top:auto;background:#111823;border:1px solid #22303F;border-radius:14px;padding:11px;position:relative}
+  .scap{font-size:7px;letter-spacing:.7px;color:#8A99AC;font-weight:800}
+  .sname{font-size:12.5px;font-weight:750;color:#F2F6FB;margin-top:3px}
+  .saddr{font-size:9px;color:#8A99AC;margin-top:2px}
+  .sping{position:absolute;right:10px;top:24px;font-size:8.5px;font-weight:800;color:#3EE39B;
+    background:rgba(62,227,155,.14);padding:3px 7px;border-radius:20px}
+
+  /* список серверов */
+  .list{width:100%;display:flex;flex-direction:column;gap:8px;margin-top:14px;position:relative}
+  .row{background:#111823;border:1px solid #22303F;border-radius:13px;padding:11px 12px;display:flex;
+    justify-content:space-between;align-items:center;color:#F2F6FB;font-size:12px;font-weight:700}
+  .row.on{border-color:rgba(62,227,155,.45);background:#1B2E2A}
+  .row small{display:block;font-weight:500;font-size:9px;color:#8A99AC;margin-top:2px}
+  .p{font-size:9px;font-weight:800;color:#3EE39B;background:rgba(62,227,155,.14);padding:3px 8px;border-radius:20px}
+  .p.w{color:#F5B74E;background:rgba(245,183,78,.14)}
+
+  /* финальный кадр */
+  .end{text-align:center}
+  .end .url{display:inline-block;margin-top:26px;font-size:clamp(16px,2.2vw,24px);font-weight:800;
+    color:#04140E;background:linear-gradient(150deg,#3EE39B,#12B981);padding:16px 30px;border-radius:16px;
+    box-shadow:0 18px 50px rgba(18,185,129,.35)}
+  .end .sub{margin-top:18px;color:#8A99AC;font-size:15px}
+
+  /* прогресс */
+  .bar{position:fixed;left:0;bottom:0;height:3px;width:100%;background:rgba(255,255,255,.06)}
+  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#3EE39B,#3EA8E3);animation:prog 20s linear infinite}
+  @keyframes prog{from{width:0}to{width:100%}}
+  .hint{position:fixed;right:16px;top:14px;font-size:11px;color:#4C5A6B;letter-spacing:.4px}
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="hint">fama vpn · промо 20 сек</div>
+
+  <!-- 1 -->
+  <div class="scene s1">
+    <div>
+      <div class="t1">Интернет<br><span>без границ</span></div>
+      <div class="t2">fama vpn</div>
+    </div>
+  </div>
+
+  <!-- 2 -->
+  <div class="scene s2">
+    <div class="phone">
+      <div class="screen">
+        <div class="shead"><span>fama <b>vpn</b></span><span class="sbeta">BETA</span></div>
+        <div class="ring"><div class="power"></div></div>
+        <div class="st">Подключено</div>
+        <div class="ssub">Нажмите для отключения</div>
+        <div class="scard">
+          <div class="scap">ТЕКУЩИЙ СЕРВЕР</div>
+          <div class="sname">Германия</div>
+          <div class="saddr">de1.famavpn.site:443</div>
+          <div class="sping">38 мс</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3 -->
+  <div class="scene s3">
+    <div class="phone">
+      <div class="screen">
+        <div class="shead"><span>fama <b>vpn</b></span><span class="sbeta">BETA</span></div>
+        <div class="list">
+          <div class="row on"><div>Германия<small>de1 · TCP</small></div><span class="p">38 мс</span></div>
+          <div class="row"><div>Польша<small>pl1 · TCP</small></div><span class="p">51 мс</span></div>
+          <div class="row"><div>Польша<small>pl2 · gRPC</small></div><span class="p w">120 мс</span></div>
+          <div class="row"><div>Нидерланды<small>nl1 · XHTTP</small></div><span class="p">44 мс</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4 -->
+  <div class="scene s4">
+    <div>
+      <div class="t1" style="font-size:clamp(26px,4vw,54px)">VLESS · VMess<br>Trojan · Shadowsocks</div>
+      <div class="t2">Подписка одной ссылкой · тест пинга</div>
+    </div>
+  </div>
+
+  <!-- 5 -->
+  <div class="scene s5">
+    <div class="end">
+      <div class="t1">fama <span>vpn</span></div>
+      <div class="sub">Пробный доступ в Telegram-боте</div>
+      <div class="url">famavpn.github.io/fama-site</div>
+    </div>
+  </div>
+
+  <div class="bar"><i></i></div>
+</div>
+
+<script>
+  // Управление: пробел — пауза, R — перезапуск, S — сохранить кадр
+  let paused = false;
+  document.addEventListener('keydown', e => {
+    if (e.code === 'Space') {
+      paused = !paused;
+      document.querySelectorAll('.scene').forEach(s => {
+        s.style.animationPlayState = paused ? 'paused' : 'running';
+      });
+      document.querySelector('.bar i').style.animationPlayState = paused ? 'paused' : 'running';
+    }
+    if (e.key.toLowerCase() === 'r') location.reload();
+  });
+</script>
+</body>
+</html>
