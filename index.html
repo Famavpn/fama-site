@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>fama vpn — быстрый VPN на VLESS + Reality</title>
 <meta name="description" content="fama vpn — клиент для Windows, Android и iOS. Протокол VLESS + Reality на ядре Xray: быстро, стабильно, с импортом подписки по ссылке.">
+<meta name="theme-color" content="#0a0e13">
+<meta property="og:type" content="website">
+<meta property="og:title" content="fama vpn — VPN на VLESS + Reality">
+<meta property="og:description" content="Клиенты для Windows, Android и iOS. Импорт подписки по ссылке, тест пинга, несколько серверов.">
+<meta property="og:url" content="https://famavpn.github.io/fama-site/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0e13'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%233ed694' stroke-width='4'/%3E%3Cpath d='M32 13v12' stroke='%233ed694' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
   :root{
     --bg:#0a0e13; --bg-soft:#10151c; --card:#171e27; --card-hi:#1f2833;
@@ -224,10 +230,11 @@
           <span class="chip">TCP · WS · gRPC · XHTTP</span>
         </div>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#platforms">⬇ Скачать приложение</a>
-          <a class="btn btn-ghost" href="#how">Как подключиться</a>
+          <a class="btn btn-primary" href="https://github.com/Famavpn/fama-site/releases/download/v1.0/FamaVPN.apk">⬇ Скачать для Android</a>
+          <a class="btn btn-ghost" href="https://github.com/Famavpn/fama-site/releases/download/v1.0/fama-vpn-windows.zip">Windows</a>
+          <a class="btn btn-ghost" href="#platforms">Все платформы</a>
         </div>
-        <p class="note">Windows уже доступен · Android и iOS в разработке</p>
+        <p class="note">v1.0 beta · Android 24 КБ · Windows 75 МБ · iOS (TrollStore)</p>
       </div>
 
       <div class="phone">
@@ -301,22 +308,52 @@
 
       <div class="plat">
         <div class="pcardx">
-          <h3>Windows</h3>
-          <span class="pill ok">Готово</span>
-          <p>Установщик не нужен: распакуй папку и запусти <code>XrayClient.exe</code>. Внутри уже есть ядро Xray.</p>
-          <a class="btn btn-primary" href="#" data-dl="windows">⬇ Скачать для Windows</a>
+          <h3>Android</h3>
+          <span class="pill ok">Доступно · APK</span>
+          <p>Скачай APK и установи. Разреши установку из неизвестных источников — приложение подписано, но не из Google Play.</p>
+          <a class="btn btn-primary" href="https://github.com/Famavpn/fama-site/releases/download/v1.0/FamaVPN.apk">⬇ Скачать APK · 24 КБ</a>
         </div>
         <div class="pcardx">
-          <h3>Android</h3>
-          <span class="pill soon">В разработке</span>
-          <p>APK с тем же интерфейсом. Туннель через VpnService и ядро Xray для Android.</p>
-          <a class="btn btn-ghost" href="#faq">Скоро</a>
+          <h3>Windows</h3>
+          <span class="pill ok">Доступно · ZIP</span>
+          <p>Распакуй архив и запусти <code>XrayClient.exe</code>. Ядро Xray уже внутри, установка не нужна.</p>
+          <a class="btn btn-primary" href="https://github.com/Famavpn/fama-site/releases/download/v1.0/fama-vpn-windows.zip">⬇ Скачать для Windows · 75 МБ</a>
         </div>
         <div class="pcardx">
           <h3>iPhone / iPad</h3>
           <span class="pill soon">Бета-интерфейс</span>
-          <p>Приложение собирается из исходников. Полный туннель требует расширения NetworkExtension и подписи Apple.</p>
-          <a class="btn btn-ghost" href="#faq">Подробнее</a>
+          <p>IPA для установки через TrollStore или Sideloadly. Туннель появится после подключения NetworkExtension.</p>
+          <a class="btn btn-ghost" href="https://github.com/Famavpn/fama-site/releases/download/v1.0/FamaVPN.ipa">⬇ Скачать IPA · 150 КБ</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSTALL -->
+  <section>
+    <div class="wrap">
+      <div class="eyebrow">Установка</div>
+      <h2>Как поставить приложение</h2>
+      <p class="sub">Все файлы — из официального релиза fama vpn 1.0 beta.</p>
+
+      <div class="steps">
+        <div class="step">
+          <div class="num">A</div>
+          <h3>Android</h3>
+          <p>Скачай APK → открой файл → «Разрешить установку из этого источника» → Установить.
+             Приложение подписано, но не публикуется в Google Play.</p>
+        </div>
+        <div class="step">
+          <div class="num">W</div>
+          <h3>Windows</h3>
+          <p>Скачай ZIP → распакуй в любую папку → запусти <code>XrayClient.exe</code>.
+             Ядро <code>xray.exe</code> и гео-базы уже внутри архива.</p>
+        </div>
+        <div class="step">
+          <div class="num">i</div>
+          <h3>iPhone</h3>
+          <p>Скачай IPA → установи через TrollStore или Sideloadly.
+             Без джейла понадобится подпись обычным Apple ID (7 дней).</p>
         </div>
       </div>
     </div>
@@ -365,8 +402,8 @@
           <p>На iOS VPN обязан работать через расширение NetworkExtension (Packet Tunnel), а его можно подписать только платным Apple Developer аккаунтом. В бете собран интерфейс, подписки и пинг — сам туннель появится, когда будет подключён движок и подписано расширение.</p>
         </details>
         <details>
-          <summary>Когда будет Android?</summary>
-          <p>Следующий шаг после сайта. Нужен APK с VpnService и ядром Xray; интерфейс будет тот же, что на Windows.</p>
+          <summary>Android уже можно установить?</summary>
+          <p>Да — APK лежит в релизе и ставится без магазина приложений. В бете работают интерфейс, подписки, список серверов и тест пинга. Сам туннель появится, когда добавим VpnService и ядро Xray.</p>
         </details>
         <details>
           <summary>Где взять ссылку подписки?</summary>
