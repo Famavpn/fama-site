@@ -87,8 +87,15 @@
       return (m.role === "user" ? "Клиент: " : "Поддержка: ") + m.content;
     }).join("\n") + "\nПоддержка:";
 
-    fetch("https://text.pollinations.ai/" + encodeURIComponent(prompt), { method: "GET" })
-      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+    (function ask(n) {
+      return fetch("https://text.pollinations.ai/" + encodeURIComponent(prompt), { method: "GET" })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+        .then(function (t) { if (!t || !t.trim()) throw new Error("empty"); return t; })
+        .catch(function (e) {
+          if (n <= 0) throw e;
+          return new Promise(function (res) { setTimeout(res, 800); }).then(function () { return ask(n - 1); });
+        });
+    })(3)
       .then(function (t) {
         var answer = (t || "").trim().slice(0, 900);
         if (!answer) throw new Error("empty");
