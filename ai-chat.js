@@ -12,10 +12,10 @@
 
   var css = document.createElement("style");
   css.textContent = [
-    "#faBtn{position:fixed;right:22px;bottom:22px;z-index:99999;width:58px;height:58px;border-radius:50%;",
+    "#faBtn{position:fixed;left:22px;bottom:22px;z-index:99999;width:58px;height:58px;border-radius:50%;",
     "background:#b6f34b;color:#0d1117;border:none;cursor:pointer;font:700 22px/1 system-ui;",
     "box-shadow:0 10px 26px rgba(0,0,0,.28);display:flex;align-items:center;justify-content:center}",
-    "#faPanel{position:fixed;right:22px;bottom:92px;width:352px;max-width:calc(100vw - 32px);height:470px;",
+    "#faPanel{position:fixed;left:22px;bottom:92px;width:352px;max-width:calc(100vw - 32px);height:470px;",
     "max-height:calc(100vh - 140px);background:#12161d;color:#e8edf4;border-radius:18px;z-index:99998;",
     "box-shadow:0 18px 50px rgba(0,0,0,.45);display:none;flex-direction:column;overflow:hidden;",
     "font:15px/1.45 system-ui,sans-serif;border:1px solid #232b38}",
@@ -103,7 +103,7 @@
         history.push({ role: "assistant", content: answer });
       })
       .catch(function () {
-        wait.textContent = "Не получилось ответить — сервис недоступен. Напишите в бот @openfama_bot, там ответят вручную.";
+        wait.innerHTML = "<b>Передаю вопрос оператору…</b><br><a href=""https://t.me/openfama_bot?text="" + encodeURIComponent(history.map(function(m){return m.content}).join(\" / \")) + """" target=""_blank"" rel=""noopener"" style=""color:#b6f34b"">Открыть чат поддержки</a>";
       })
       .then(function () { busy = false; body.scrollTop = body.scrollHeight; });
   };
